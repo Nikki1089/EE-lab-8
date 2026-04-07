@@ -18,7 +18,10 @@ volatile enum{LOW, HIGH, DONE} g_state = LOW; // State of ping echo pulse
 
 void ping_init (void){
 
-  // YOUR CODE HERE
+ SYSCTL_RCGCGPIO_R |= 0x02;      
+ SYSCTL_RCGCTIMER_R |= 0x08;
+  
+  
 
     IntRegister(INT_TIMER3B, TIMER3B_Handler);
 
